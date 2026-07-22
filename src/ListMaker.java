@@ -6,13 +6,12 @@ public class ListMaker {
 
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
-        //ArrayList<String> myArray = new ArrayList<>();
-        String userChoice = "";
-        String userInput = "";
+        String userChoice ;
         boolean userQuit = false;
 
 
         do {
+            displayList();
             System.out.println("A – Add an item to the list");
             System.out.println("D – Delete an item from the list");
             System.out.println("I – Insert an item into the list");
@@ -24,26 +23,21 @@ public class ListMaker {
 
             switch (userChoice){
                 case "A" : //add item at the end of the list
-                    //myArray.addLast(SafeInput.getNonZeroLenString(in,"What do you want to add to the list?"));
-                    AddToList(in);
+                    addToList(in);
                     break;
-                case "D" : // delete item at index
-                    //myArray.remove(SafeInput.getRangedInt(in,"Choice which item to remove", 0, myArray.size()));
-                    DeleteFromList(in);
-                    break;
-                case "I" : // insert item at index
-                    //myArray.add(SafeInput.getRangedInt(in,"Where would you like to add an item?", 0, myArray.size()),SafeInput.getNonZeroLenString(in, "What would you like to add?"));
-                    InsertAtLocation(in);
-                    break;
-                case "P": // print list
 
-                    /*System.out.println();
-                    for (String i : myArray){
-                        System.out.println(i);
-                    }
-                    System.out.println();*/
-                    PrintList();
+                case "D" : // delete item at index
+                    deleteFromList(in);
                     break;
+
+                case "I" : // insert item at index
+                    insertAtLocation(in);
+                    break;
+
+                case "P": // print list
+                    displayList();
+                    break;
+
                 case "Q": // quit program
                     userQuit = SafeInput.getYNConfirm(in, "Would you really like to quit?");
 
@@ -54,25 +48,45 @@ public class ListMaker {
 
     } // end of main
 
-    public static void AddToList(Scanner in){
+    public static void addToList(Scanner in){
         myArray.addLast(SafeInput.getNonZeroLenString(in,"What do you want to add to the list?"));
     }
 
-    public static void DeleteFromList(Scanner in){
-        myArray.remove((SafeInput.getRangedInt(in,"Choice which item to remove", 1, myArray.size()))-1);
-    }
-
-    public static void InsertAtLocation(Scanner in){
-        myArray.add((SafeInput.getRangedInt(in,"Where would you like to add an item?", 1, myArray.size())-1),SafeInput.getNonZeroLenString(in, "What would you like to add?"));
-    }
-
-    public static void PrintList(){
-        System.out.println();
-        for (String i : myArray){
-            System.out.println(i);
+    public static void deleteFromList(Scanner in){
+        if (myArray.isEmpty()){
+            System.out.println("The list is already empty.");
+        } else {
+            displayList();
+            myArray.remove((SafeInput.getRangedInt(in, "Choice which item to remove", 1, myArray.size())) - 1);
         }
+    }
+
+    public static void insertAtLocation(Scanner in){
+        displayList();
+        myArray.add((SafeInput.getRangedInt(in,"Where would you like to add an item?", 1, myArray.size()+1)-1),SafeInput.getNonZeroLenString(in, "What would you like to add?"));
+    }
+
+    public static void displayList() {
+        System.out.println();
+        System.out.println("The List");
+
+        if (myArray.isEmpty()) {
+            System.out.println("(empty)");
+        } else {
+            for (int i = 0; i < myArray.size(); i++) {
+                System.out.print((i + 1) + ". " + myArray.get(i));
+
+                if (i < myArray.size() - 1) {
+                    System.out.print("  ");
+                }
+            }
+            System.out.println();
+        }
+
         System.out.println();
     }
 
+    }
 
-}
+
+
